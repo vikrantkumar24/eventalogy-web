@@ -58,6 +58,7 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
 export default function Navbar() {
   const pathname = usePathname();
   const isOnAppPage = pathname === "/app";
+  const studioUrl = process.env.NEXT_PUBLIC_APP_URL || "/studio/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileAccordion, setMobileAccordion] = useState<string | null>("Product");
@@ -77,8 +78,6 @@ export default function Navbar() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
-
-  if (pathname?.startsWith("/masoom-sharma")) return null;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-ink/10 bg-[#FAF8F5]/85 backdrop-blur-xl">
@@ -163,7 +162,7 @@ export default function Navbar() {
           </Link>
           {isOnAppPage ? (
             <a
-              href="/studio/"
+              href={studioUrl}
               className="gradient-cta flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-white shadow-glow transition"
             >
               <Sparkles className="h-3.5 w-3.5" />

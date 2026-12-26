@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Mail, MapPin, MessageCircle, Phone, Sparkles } from "lucide-react";
 
 const FOOTER_LINKS = [
@@ -47,9 +46,6 @@ const FOOTER_LINKS = [
 ];
 
 export default function Footer() {
-  const pathname = usePathname();
-  if (pathname?.startsWith("/masoom-sharma")) return null;
-
   return (
     <footer className="relative z-10 overflow-hidden bg-ink px-4 pb-24 pt-16 text-slate-300 sm:px-6 md:pb-12 lg:px-8">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent" />
